@@ -480,6 +480,7 @@ my %SYMOP_LOOKUP_HASH = make_symop_hash( [
 #*
 #*   --use-perl-parser
 #*   --use-c-parser
+#*   --use-ada-parser
 #*                     Specify parser to parse CIF files. C parser is default.
 #*
 #*   --print-quotient-graph
@@ -656,6 +657,7 @@ my %SYMOP_LOOKUP_HASH = make_symop_hash( [
 
     '--use-perl-parser'       => sub{ $use_parser = 'perl' },
     '--use-c-parser'          => sub{ $use_parser = 'c' },
+    '--use-ada-parser'        => sub{ $use_parser = 'ada' },
 
     '--print-quotient-graph'  => sub{ $print_quotient_graph = 1 },
     '--no-print-quotient-graph'

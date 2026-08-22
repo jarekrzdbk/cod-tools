@@ -69,8 +69,11 @@ sub parse_cif
 
     my $parser;
     if ( $options->{parser} eq 'c' ) {
-        use COD::CIF::Parser::Bison;
+        require COD::CIF::Parser::Bison;
         $parser = new COD::CIF::Parser::Bison;
+    } elsif ( $options->{parser} eq 'ada' ) {
+        require COD::CIF::Parser::Ada;
+        $parser = new COD::CIF::Parser::Ada;
     } elsif ( $options->{parser} eq 'perl' ) {
         $parser = new COD::CIF::Parser::Yapp;
     } elsif ( $options->{parser} eq 'json' ) {
@@ -81,12 +84,12 @@ sub parse_cif
             'filename' => $filename,
             'message'  =>
                 "parser type '" . $options->{parser} . "' is not recognised " .
-                "-- please select either 'c' or 'perl' CIF parsers"
+                "-- please select a 'c', 'perl', or 'ada' CIF parser"
         } );
         exit 1;
     }
 
-    if ($options->{parser} eq 'c') {
+    if ($options->{parser} eq 'c' || $options->{parser} eq 'ada') {
         if ( defined $options->{reporter} ) {
             warning( {
                 'program'  => $0,
